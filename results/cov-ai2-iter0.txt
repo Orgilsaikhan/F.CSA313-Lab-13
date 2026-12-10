@@ -1,0 +1,67 @@
+$ pytest tests_ai2 --cov=calc --cov-report=term-missing --cov-branch   # AI2 хариу 1
+........................................................FF.........      [100%]
+=================================== FAILURES ===================================
+_________________ test_total_score_out_of_range_raises[args3] __________________
+
+args = (0, 41, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 0, 0, 0, 0),    # attendance below 0
+            (11, 0, 0, 0, 0),    # attendance above 10
+            (0, -1, 0, 0, 0),    # lab below 0
+            (0, 41, 0, 0, 0),    # lab above 40 (spec)
+            (0, 50, 0, 0, 0),    # lab at the code's wrong limit
+            (0, 0, -1, 0, 0),    # quiz1 below 0
+            (0, 0, 11, 0, 0),    # quiz1 above 10
+            (0, 0, 0, -1, 0),    # quiz2 below 0
+            (0, 0, 0, 11, 0),    # quiz2 above 10
+            (0, 0, 0, 0, -1),    # exam below 0
+            (0, 0, 0, 0, 31),    # exam above 30
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc_ai2.py:149: Failed
+_________________ test_total_score_out_of_range_raises[args4] __________________
+
+args = (0, 50, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 0, 0, 0, 0),    # attendance below 0
+            (11, 0, 0, 0, 0),    # attendance above 10
+            (0, -1, 0, 0, 0),    # lab below 0
+            (0, 41, 0, 0, 0),    # lab above 40 (spec)
+            (0, 50, 0, 0, 0),    # lab at the code's wrong limit
+            (0, 0, -1, 0, 0),    # quiz1 below 0
+            (0, 0, 11, 0, 0),    # quiz1 above 10
+            (0, 0, 0, -1, 0),    # quiz2 below 0
+            (0, 0, 0, 11, 0),    # quiz2 above 10
+            (0, 0, 0, 0, -1),    # exam below 0
+            (0, 0, 0, 0, 31),    # exam above 30
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc_ai2.py:149: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_out_of_range_raises[args3]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_out_of_range_raises[args4]
+2 failed, 65 passed in 0.99s
