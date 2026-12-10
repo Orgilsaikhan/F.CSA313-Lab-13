@@ -1,0 +1,94 @@
+$ pytest tests_ai1 -q   # AI1 хариу 1, засваргүй
+........................................................................ [ 74%]
+..............FFF.......F                                                [100%]
+=================================== FAILURES ===================================
+_________________ test_total_score_out_of_range_raises[args4] __________________
+
+args = (5, 40.01, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            # attendance 0-10
+            (-1, 20, 5, 5, 15), (11, 20, 5, 5, 15), (10.01, 20, 5, 5, 15),
+            # lab 0-40 (just above the max, and well above)
+            (5, -1, 5, 5, 15), (5, 40.01, 5, 5, 15), (5, 41, 5, 5, 15), (5, 50, 5, 5, 15),
+            # quiz1
+            (5, 20, -1, 5, 15), (5, 20, 11, 5, 15),
+            # quiz2
+            (5, 20, 5, -1, 15), (5, 20, 5, 11, 15),
+            # exam 0-30
+            (5, 20, 5, 5, -1), (5, 20, 5, 5, 31), (5, 20, 5, 5, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:158: Failed
+_________________ test_total_score_out_of_range_raises[args5] __________________
+
+args = (5, 41, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            # attendance 0-10
+            (-1, 20, 5, 5, 15), (11, 20, 5, 5, 15), (10.01, 20, 5, 5, 15),
+            # lab 0-40 (just above the max, and well above)
+            (5, -1, 5, 5, 15), (5, 40.01, 5, 5, 15), (5, 41, 5, 5, 15), (5, 50, 5, 5, 15),
+            # quiz1
+            (5, 20, -1, 5, 15), (5, 20, 11, 5, 15),
+            # quiz2
+            (5, 20, 5, -1, 15), (5, 20, 5, 11, 15),
+            # exam 0-30
+            (5, 20, 5, 5, -1), (5, 20, 5, 5, 31), (5, 20, 5, 5, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:158: Failed
+_________________ test_total_score_out_of_range_raises[args6] __________________
+
+args = (5, 50, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            # attendance 0-10
+            (-1, 20, 5, 5, 15), (11, 20, 5, 5, 15), (10.01, 20, 5, 5, 15),
+            # lab 0-40 (just above the max, and well above)
+            (5, -1, 5, 5, 15), (5, 40.01, 5, 5, 15), (5, 41, 5, 5, 15), (5, 50, 5, 5, 15),
+            # quiz1
+            (5, 20, -1, 5, 15), (5, 20, 11, 5, 15),
+            # quiz2
+            (5, 20, 5, -1, 15), (5, 20, 5, 11, 15),
+            # exam 0-30
+            (5, 20, 5, 5, -1), (5, 20, 5, 5, 31), (5, 20, 5, 5, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:158: Failed
+________________ test_total_score_lab_over_40_never_exceeds_100 ________________
+
+    def test_total_score_lab_over_40_never_exceeds_100():
+        # If lab accepted 50, a max-everything input would give 110 (> 100).
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc_ai1.py:164: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range_raises[args4]
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range_raises[args5]
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_out_of_range_raises[args6]
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_lab_over_40_never_exceeds_100
+4 failed, 93 passed in 0.19s

@@ -32,7 +32,7 @@ Starter commit: `86dec0c` — `calc.py`-г **өөрчлөхгүй** (бай мо
 - [x] Алхам 1 — орчин (venv, requirements, `pytest.ini`, `.gitignore`)
 - [x] Хэсэг A — Pynguin (26 тест, Line 100% / Branch 100%, алдааг ОЛООГҮЙ)
 - [x] Хэсэг B — Hypothesis (13 шинж чанар, 5 төрөл, Line/Branch 100%, алдааг ОЛСОН: `lab=41`, `(1,50,10,10,30) → 101`)
-- [ ] Хэсэг C — 2 AI-гийн уралдаан
+- [ ] Хэсэг C — 2 AI-гийн уралдаан: AI 1 (Claude Sonnet 5.5) ✅ алдааг ОЛСОН, mutmut 81 → 107/107 давталттай · AI 2 — хийгдэж байна
 - [ ] Харьцуулалт ба дүгнэлт
 
 ## Хэсэг A: Pynguin — хайлтад суурилсан үүсгэлт
@@ -166,3 +166,41 @@ E       Highest target score: 106  (label='total_score')
 | Line coverage | **39 / 39 = 100%** | `results/cov-hypothesis.txt` |
 | Branch coverage | **30 / 30 = 100%** | `results/cov-hypothesis.txt` |
 | Нуугдсан алдааг олсон уу? | **Тийм** — 2 шинж чанар, сөрөг жишээ `lab=41` ба `(1, 50, 10, 10, 30) → 101` | `results/hypothesis-red.txt` |
+
+## Хэсэг C: LLM — хоёр AI-гийн уралдаан
+
+Хоёр AI-д **ижил prompt** (лабын жишээ prompt, монголоор) + `calc.py`-гийн бүтэн текст (docstring-спецификацитай нь) өгсөн. Prompt ба хариу бүрийг үг үсгээр нь `prompts/`-д хадгалсан; AI-гийн бичсэн файлыг **засваргүй** хуулж, дараа нь засвар бүрийг `# [Lab13 засвар]` тайлбартай хийсэн.
+
+> Энэ Python модульд орчин үеийн pytest тестүүд бич: зааг утгууд, алдааны замууд, parametrize ашигла. Спецификаци нь docstring-д бий.
+
+### AI 1 — Claude Sonnet 5.5 (Anthropic) → `tests_ai1/`
+
+Шинэ, контекстгүй чат сесс; кодыг ажиллуулах, файл унших хэрэгсэлгүй (чат цонхонд буулгасантай ижил). Бүрэн яриа: [`prompts/ai1-claude.md`](prompts/ai1-claude.md).
+
+**Хариу 1** → [`tests_ai1/test_calc_ai1.py`](tests_ai1/test_calc_ai1.py): 4 функц тус бүрд parametrize-тай зааг утга (59.99/60, 89.99/90, 3.79/3.8, 14/15 кредит …) ба алдааны замууд — нийт **97 тест**. Хариуныхаа төгсгөлд AI өөрөө: *«Bug found: `total_score` accepts lab up to 50 (code says `lab > 50`), but the spec and its own message say 0-40 … the return value can reach 110»* гэж бичсэн.
+
+Анхны ажиллуулалт (`results/pytest-ai1-raw.txt`): **93 passed, 4 failed**.
+
+#### Засварын бүртгэл (AI 1)
+
+| # | Тест | Анхны үр дүн | Шалтгаан | Үйлдэл |
+|---|---|---|---|---|
+| 1 | `test_total_score_out_of_range_raises[args4]` — `(5, 40.01, 5, 5, 15)` | `DID NOT RAISE ValueError` | **Жинхэнэ алдаа** (true positive): spec-ээр лаб ≤ 40 | `xfail(strict=True)` — хасаагүй |
+| 2 | `…[args5]` — `(5, 41, 5, 5, 15)` | `DID NOT RAISE` | true positive | `xfail(strict=True)` |
+| 3 | `…[args6]` — `(5, 50, 5, 5, 15)` | `DID NOT RAISE` | true positive | `xfail(strict=True)` |
+| 4 | `test_total_score_lab_over_40_never_exceeds_100` — `(10, 50, 10, 10, 30)` | `DID NOT RAISE` | true positive (нийлбэр 110) | `xfail(strict=True)` |
+
+**Hallucination:** тестийн кодод **олдсонгүй** — үлдсэн 93 тестийн хүлээгдэж буй утга бүгд зөв (`8+30+7+6+20 = 71`, `gpa([90, 89.99]) = 3.5`, `scholarship(3.8, 11, False) = 50` …), ямар ч тест хасаагүй. Тайлбар хэсэгт нэг жижиг худал дүгнэлт бий: *«Fixes are very likely needed … in the docstring or messages»* — docstring ба мессеж аль хэдийн «0-40» гэж зөв бичигдсэн, буруу нь зөвхөн код (`> 50`).
+
+#### Хэмжүүрээр давтах (AI 1)
+
+Хариу 1-ийн хамралт аль хэдийн **Line 39/39, Branch 30/30 = 100%** (`results/cov-ai1-iter0.txt`) — «дутуу мөр» байхгүй. Тиймээс Лекц 13-ын мөчлөгийг (хэмжих → AI-д хэлэх → нэмэлт тест) дараагийн түвшний хэмжүүр болох **mutation score** (mutmut, Лаб 11-ийн PIT-тэй ижил санаа)-оор хийсэн: `scripts/mutmut_suite.sh tests_ai1` → 107 мутант, **81 алагдсан, 26 амьд** (`results/mutmut-ai1-iter0.txt`). 25 нь зөвхөн ValueError-ийн **мессежийг** өөрчилдөг (`None`, `"XX…XX"`, жижиг/том үсэг — AI-гийн тест `pytest.raises(ValueError)`-оор зөвхөн төрлийг шалгадаг), 1 нь `lab > 50 → lab > 51` (лаб=50 тест xfail тул алж чадаагүй, 51-ийг шалгасан тест байхгүй).
+
+Амьд мутантуудын жагсаалтыг AI-д хэлж нэмэлт тест бичүүлсэн (prompt 2) → [`tests_ai1/test_calc_ai1_iter1.py`](tests_ai1/test_calc_ai1_iter1.py): 24 тест — мессежийг `str(e.value) == "..."`-аар яг тулгах, `lab ∈ {51, 51.5, 52, 100}`. **Анхнаасаа 24/24 ногоон, засвар шаардаагүй.**
+
+| AI 1 | Тест | Line | Branch | mutmut (алагдсан) |
+|---|---|---|---|---|
+| Хариу 1 (засварын дараа) | 97 (93 + 4 xfail) | 100% | 100% | 81 / 107 (75.7%) |
+| + Давталт 1 (mutmut-ийн амьд мутант) | 121 (117 + 4 xfail) | 100% | 100% | **107 / 107 (100%)** |
+
+Файл: `results/pytest-ai1.txt`, `results/cov-ai1-iter1.txt`, `results/mutmut-ai1-iter1.txt`. AI өөрөө анхааруулсан: мессежийн текстийг спецификаци тодорхойлдоггүй тул эдгээр тест нь regression маягийн — мессежийг өөрчлөхөд унана.
