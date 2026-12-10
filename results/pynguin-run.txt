@@ -1,0 +1,13 @@
+$ pynguin --project-path . --module-name calc --output-path tests_pynguin --maximum-search-time 120
+[08:59:00] WARNING  [Worker-124036] Experienced timeout from    execution.py:554
+                    test-case execution                                         
+           WARNING  [Worker-124036] Experienced timeout from    execution.py:554
+                    test-case execution                                         
+           WARNING  [Worker-124036] Experienced timeout from    execution.py:554
+                    test-case execution                                         
+           WARNING  [Worker-124036] Experienced timeout from    execution.py:554
+                    test-case execution                                         
+           WARNING  [Worker-124036] Experienced timeout from    execution.py:554
+                    test-case execution                                         
+           WARNING  [Worker-124036] Experienced timeout from    execution.py:554
+                    test-case execution                                         
