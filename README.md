@@ -31,7 +31,7 @@ Starter commit: `86dec0c` — `calc.py`-г **өөрчлөхгүй** (бай мо
 
 - [x] Алхам 1 — орчин (venv, requirements, `pytest.ini`, `.gitignore`)
 - [x] Хэсэг A — Pynguin (26 тест, Line 100% / Branch 100%, алдааг ОЛООГҮЙ)
-- [ ] Хэсэг B — Hypothesis
+- [x] Хэсэг B — Hypothesis (13 шинж чанар, 5 төрөл, Line/Branch 100%, алдааг ОЛСОН: `lab=41`, `(1,50,10,10,30) → 101`)
 - [ ] Хэсэг C — 2 AI-гийн уралдаан
 - [ ] Харьцуулалт ба дүгнэлт
 
@@ -97,3 +97,72 @@ def test_22():
 ### Асуулт: Pynguin нуугдсан алдааг олсон уу?
 
 **Үгүй.** 26 тест бүгд алдаатай код дээр ногоон. Pynguin-ий oracle нь **одоогийн зан төлөв**: тэр `total_score(10, 45, 10, 10, 30)`-г үүсгэсэн ч `assert var == 105` гэж алдааг «зөв» болгон бэхэлнэ — спецификацигүй тул «буруу» гэж хэлэх эх сурвалж байхгүй. Нэмээд fitness нь branch coverage: `lab > 50` салбарыг 972.8 ба 2.0 хоёр хамарсан мөчид хайлтад 41..50 руу явах дарамт үлдэхгүй — **100% branch coverage ≠ алдаагүй**.
+
+## Хэсэг B: Hypothesis — шинж чанарт суурилсан тест
+
+Файл: [`tests_hypothesis/test_properties.py`](tests_hypothesis/test_properties.py) — **13 шинж чанар, 5 өөр төрөл**. Профайл: `max_examples=500, deadline=None, derandomize=True` (үр дүн давтагдана).
+
+| # | Шинж чанар | Функц | Төрөл | Үүсгэгч (муж) | Үр дүн |
+|---|---|---|---|---|---|
+| 1 | `test_letter_grade_in_valid_set` | letter_grade | гаралтын олонлог | float 0..100 | ✅ |
+| 2 | `test_letter_grade_out_of_range_raises` | letter_grade | алдааны гэрээ | float < 0 ∪ > 100 | ✅ |
+| 3 | `test_letter_grade_monotonic` | letter_grade | монотон | 2 × float 0..100 | ✅ |
+| 4 | `test_gpa_within_0_4_and_between_min_max` | gpa | муж/инвариант | 1..20 оноотой жагсаалт | ✅ |
+| 5 | `test_gpa_permutation_invariant` | gpa | метаморф | жагсаалт + `st.permutations` | ✅ |
+| 6 | `test_gpa_duplication_invariant` | gpa | метаморф | жагсаалт × k (2..5) | ✅ |
+| 7 | `test_gpa_error_contract` | gpa | алдааны гэрээ | `[]`; хүчинтэй + 1 буруу оноо | ✅ |
+| 8 | `test_scholarship_in_valid_set_and_violation_zero` | scholarship | гаралтын олонлог + инвариант | gpa 0..4, кредит 0..40, bool | ✅ |
+| 9 | `test_scholarship_monotonic_in_gpa_and_credits` | scholarship | монотон | 2 × gpa, 2 × кредит | ✅ |
+| 10 | `test_scholarship_error_contract` | scholarship | алдааны гэрээ | gpa < 0 ∪ > 4, кредит -50..40 | ✅ |
+| 11 | `test_total_score_contract_wide_domain` | total_score | алдааны гэрээ | **5 × int −5..60** (spec-ээс өргөн) | ❌ **олсон** → xfail |
+| 12 | `test_total_score_always_0_100` | total_score | муж/инвариант (+ `target()`) | **5 × int −5..60** | ❌ **олсон** → xfail |
+| 13 | `test_total_score_additive` | total_score | метаморф | мужид, нэг бүрэлдэхүүн +1 | ✅ |
+
+Төрлүүд: **гаралтын олонлог** (1, 8), **алдааны гэрээ** (2, 7, 10, 11), **монотон** (3, 9), **муж/инвариант** (4, 8, 12), **метаморф** (5, 6, 13) — 4-өөс дээш шаардлагыг хангана.
+
+**Өргөн муж:** `total_score`-ийн 5 параметрийг бүгдийг `st.integers(-5, 60)`-аас авсан — спецификацийн мужаас (0..10 / 0..40 / 0..30) хоёр тийш гадагш. Зөвхөн 0..40 мужид үүсгэсэн бол 41..50 хэзээ ч гарахгүй тул алдаа олдохгүй байсан.
+
+### Олдсон сөрөг жишээнүүд (shrinking-ийн дараах ХАМГИЙН ЖИЖИГ)
+
+`pytest tests_hypothesis -q --runxfail` (xfail тэмдэглэгээг түр үл тоож) — `results/hypothesis-red.txt`:
+
+```
+____________________ test_total_score_contract_wide_domain _____________________
+>           with pytest.raises(ValueError):
+E           Failed: DID NOT RAISE <class 'ValueError'>
+E           Failing test case: test_total_score_contract_wide_domain(
+E               att=0,
+E               lab=41,
+E               quiz1=0,
+E               quiz2=0,
+E               exam=0,
+E           )
+________________________ test_total_score_always_0_100 _________________________
+>       assert 0 <= r <= 100
+E       assert 101 <= 100
+E       Failing test case: test_total_score_always_0_100(
+E           att=1,
+E           lab=50,
+E           quiz1=10,
+E           quiz2=10,
+E           exam=30,
+E       )
+E       Highest target score: 106  (label='total_score')
+2 failed, 11 passed in 7.94s
+```
+
+**Алдааны тайлбар.** Спецификаци: «лаб 0-40; гадуур бол ValueError», «буцаах утга ҮРГЭЛЖ 0-100». Код: `if lab < 0 or lab > 50:` — дээд заагийг **40-ийн оронд 50** гэж бичсэн (алдааны мессеж нь хүртэл «Лаб 0-40» гэдэг). Үр дагавар хоёр:
+
+1. `lab ∈ (40, 50]` нь ValueError өгөх ёстой атал хүлээн авагдана. Shrinking бусад бүх оролтыг 0 руу, `lab`-ийг заагийн яг дараагийн утга **41** руу багасгасан — хамгийн жижиг сөрөг жишээ нь алдааны байрлалыг шууд заана.
+2. Бусад бүрэлдэхүүн дээд заагтаа байхад нийлбэр **100-аас хэтэрнэ**: `1 + 50 + 10 + 10 + 30 = 101`. Shrinking `att`-ыг 1 хүртэл багасгасан: `att = 0` бол хамгийн их нь `0+50+10+10+30 = 100` — инвариант зөрчигдөхгүй; иймээс 101 бол хамгийн бага зөрчил. `target()` хайлтын явцад нийлбэрийг 106 хүртэл өсгөсөн (`Highest target score: 106`), дараа нь shrinking 101 болгож багасгасан.
+
+**Ажиглалт — шинж чанар байхад хангалтгүй, үүсгэгч чухал.** Эхний хувилбарт (#12 `target()`-гүй) 500 санамсаргүй жишээнд 0..100 инвариант **унаагүй** (`results/hypothesis-v1-random.txt`: зөвхөн #11 унасан): нийлбэр 100-аас хэтрэхийн тулд 5 оролт **бүгд нэгэн зэрэг** дээд заагтаа ойр байх ёстой — −5..60 жигд үүсгэлтэд тийм магадлал маш бага. `hypothesis.target(r)` (targeted PBT) нь «их нийлбэр»-тэй жишээг илүүд үзэж хайлтыг тийш нь чиглүүлсний дараа нэг ажиллуулалтад олдсон.
+
+Хоёр шинж чанарыг `@pytest.mark.xfail(strict=True, reason="НУУГДСАН АЛДАА …")` болгосон — багц ногоон (`11 passed, 2 xfailed` — `results/pytest-hypothesis.txt`), алдаа засагдмагц XPASS → strict тул **улаан** болж xfail-ийг арилгахыг сануулна.
+
+| Хэмжүүр | Утга | Файл |
+|---|---|---|
+| `pytest tests_hypothesis -q` | 11 passed, 2 xfailed | `results/pytest-hypothesis.txt` |
+| Line coverage | **39 / 39 = 100%** | `results/cov-hypothesis.txt` |
+| Branch coverage | **30 / 30 = 100%** | `results/cov-hypothesis.txt` |
+| Нуугдсан алдааг олсон уу? | **Тийм** — 2 шинж чанар, сөрөг жишээ `lab=41` ба `(1, 50, 10, 10, 30) → 101` | `results/hypothesis-red.txt` |

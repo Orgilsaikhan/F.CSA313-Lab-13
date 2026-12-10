@@ -1,0 +1,39 @@
+$ pytest tests_hypothesis -q --runxfail   # v1: target()-гүй, энгийн санамсаргүй үүсгэлт
+..........F..                                                            [100%]
+=================================== FAILURES ===================================
+____________________ test_total_score_contract_wide_domain _____________________
+
+    @pytest.mark.xfail(strict=True, reason="НУУГДСАН АЛДАА: лаб 41..50 хүлээн авагдаж байна (spec: 0-40)")
+>   @given(att=wide, lab=wide, quiz1=wide, quiz2=wide, exam=wide)
+                   ^^^
+
+tests_hypothesis/test_properties.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.xfail(strict=True, reason="НУУГДСАН АЛДАА: лаб 41..50 хүлээн авагдаж байна (spec: 0-40)")
+    @given(att=wide, lab=wide, quiz1=wide, quiz2=wide, exam=wide)
+    def test_total_score_contract_wide_domain(att, lab, quiz1, quiz2, exam):
+        # [алдааны гэрээ] мужид → нийлбэр; аль нэг нь мужаас гадуур → ValueError
+        args = (att, lab, quiz1, quiz2, exam)
+        if in_spec(args):
+            assert calc.total_score(*args) == sum(args)
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+E           Failing test case: test_total_score_contract_wide_domain(
+E               att=0,
+E               lab=41,
+E               quiz1=0,
+E               quiz2=0,
+E               exam=0,
+E           )
+
+tests_hypothesis/test_properties.py:136: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-10--093be41c.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_contract_wide_domain
+1 failed, 12 passed in 3.81s

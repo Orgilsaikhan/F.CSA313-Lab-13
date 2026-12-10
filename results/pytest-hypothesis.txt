@@ -1,0 +1,5 @@
+$ pytest tests_hypothesis -q
+..........xx.                                                            [100%]
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-10--3f81ac37.patch` to add failing test cases to your code.
+11 passed, 2 xfailed in 7.94s
