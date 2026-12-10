@@ -1,0 +1,861 @@
+$ mutmut run   # source_paths = calc.py, тест = tests_pynguin/
+⠹ 80/107  🎉 33 🫥 0  ⏰ 0  🤔 0  🙁 47  🔇 0  🧙 0
+⠸ 107/107  🎉 50 🫥 0  ⏰ 0  🤔 0  🙁 57  🔇 0  🧙 0
+133.37 mutations/second
+
+$ mutmut results --all true
+    calc.x_letter_grade__mutmut_1: killed
+    calc.x_letter_grade__mutmut_2: survived
+    calc.x_letter_grade__mutmut_3: survived
+    calc.x_letter_grade__mutmut_4: survived
+    calc.x_letter_grade__mutmut_5: survived
+    calc.x_letter_grade__mutmut_6: survived
+    calc.x_letter_grade__mutmut_7: killed
+    calc.x_letter_grade__mutmut_8: killed
+    calc.x_letter_grade__mutmut_9: killed
+    calc.x_letter_grade__mutmut_10: killed
+    calc.x_letter_grade__mutmut_11: survived
+    calc.x_letter_grade__mutmut_12: survived
+    calc.x_letter_grade__mutmut_13: killed
+    calc.x_letter_grade__mutmut_14: killed
+    calc.x_letter_grade__mutmut_15: killed
+    calc.x_letter_grade__mutmut_16: killed
+    calc.x_letter_grade__mutmut_17: killed
+    calc.x_letter_grade__mutmut_18: killed
+    calc.x_letter_grade__mutmut_19: survived
+    calc.x_letter_grade__mutmut_20: survived
+    calc.x_letter_grade__mutmut_21: killed
+    calc.x_letter_grade__mutmut_22: killed
+    calc.x_letter_grade__mutmut_23: killed
+    calc.x_letter_grade__mutmut_24: killed
+    calc.x_gpa__mutmut_1: killed
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_gpa__mutmut_6: survived
+    calc.x_gpa__mutmut_7: killed
+    calc.x_gpa__mutmut_8: killed
+    calc.x_scholarship__mutmut_1: killed
+    calc.x_scholarship__mutmut_2: killed
+    calc.x_scholarship__mutmut_3: killed
+    calc.x_scholarship__mutmut_4: killed
+    calc.x_scholarship__mutmut_5: survived
+    calc.x_scholarship__mutmut_6: survived
+    calc.x_scholarship__mutmut_7: killed
+    calc.x_scholarship__mutmut_8: killed
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+    calc.x_scholarship__mutmut_13: killed
+    calc.x_scholarship__mutmut_14: killed
+    calc.x_scholarship__mutmut_15: survived
+    calc.x_scholarship__mutmut_16: survived
+    calc.x_scholarship__mutmut_17: survived
+    calc.x_scholarship__mutmut_18: survived
+    calc.x_scholarship__mutmut_19: survived
+    calc.x_scholarship__mutmut_20: killed
+    calc.x_scholarship__mutmut_21: survived
+    calc.x_scholarship__mutmut_22: survived
+    calc.x_scholarship__mutmut_23: survived
+    calc.x_scholarship__mutmut_24: survived
+    calc.x_scholarship__mutmut_25: survived
+    calc.x_scholarship__mutmut_26: survived
+    calc.x_scholarship__mutmut_27: killed
+    calc.x_scholarship__mutmut_28: killed
+    calc.x_scholarship__mutmut_29: killed
+    calc.x_total_score__mutmut_1: killed
+    calc.x_total_score__mutmut_2: killed
+    calc.x_total_score__mutmut_3: killed
+    calc.x_total_score__mutmut_4: survived
+    calc.x_total_score__mutmut_5: survived
+    calc.x_total_score__mutmut_6: survived
+    calc.x_total_score__mutmut_7: survived
+    calc.x_total_score__mutmut_8: survived
+    calc.x_total_score__mutmut_9: survived
+    calc.x_total_score__mutmut_10: killed
+    calc.x_total_score__mutmut_11: killed
+    calc.x_total_score__mutmut_12: killed
+    calc.x_total_score__mutmut_13: survived
+    calc.x_total_score__mutmut_14: survived
+    calc.x_total_score__mutmut_15: survived
+    calc.x_total_score__mutmut_16: survived
+    calc.x_total_score__mutmut_17: survived
+    calc.x_total_score__mutmut_18: survived
+    calc.x_total_score__mutmut_19: killed
+    calc.x_total_score__mutmut_20: killed
+    calc.x_total_score__mutmut_21: killed
+    calc.x_total_score__mutmut_22: killed
+    calc.x_total_score__mutmut_23: killed
+    calc.x_total_score__mutmut_24: survived
+    calc.x_total_score__mutmut_25: survived
+    calc.x_total_score__mutmut_26: killed
+    calc.x_total_score__mutmut_27: killed
+    calc.x_total_score__mutmut_28: survived
+    calc.x_total_score__mutmut_29: survived
+    calc.x_total_score__mutmut_30: survived
+    calc.x_total_score__mutmut_31: survived
+    calc.x_total_score__mutmut_32: survived
+    calc.x_total_score__mutmut_33: survived
+    calc.x_total_score__mutmut_34: killed
+    calc.x_total_score__mutmut_35: killed
+    calc.x_total_score__mutmut_36: killed
+    calc.x_total_score__mutmut_37: survived
+    calc.x_total_score__mutmut_38: survived
+    calc.x_total_score__mutmut_39: survived
+    calc.x_total_score__mutmut_40: survived
+    calc.x_total_score__mutmut_41: survived
+    calc.x_total_score__mutmut_42: survived
+    calc.x_total_score__mutmut_43: killed
+    calc.x_total_score__mutmut_44: killed
+    calc.x_total_score__mutmut_45: killed
+    calc.x_total_score__mutmut_46: killed
+
+# Амьд үлдсэн мутантуудын diff:
+
+$ mutmut show calc.x_letter_grade__mutmut_2
+# calc.x_letter_grade__mutmut_2: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def letter_grade(score):
+-    if score < 0 or score > 100:
++    if score <= 0 or score > 100:
+         raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+     if score >= 90:
+         return "A"
+
+$ mutmut show calc.x_letter_grade__mutmut_3
+# calc.x_letter_grade__mutmut_3: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def letter_grade(score):
+-    if score < 0 or score > 100:
++    if score < 1 or score > 100:
+         raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+     if score >= 90:
+         return "A"
+
+$ mutmut show calc.x_letter_grade__mutmut_4
+# calc.x_letter_grade__mutmut_4: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def letter_grade(score):
+-    if score < 0 or score > 100:
++    if score < 0 or score >= 100:
+         raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+     if score >= 90:
+         return "A"
+
+$ mutmut show calc.x_letter_grade__mutmut_5
+# calc.x_letter_grade__mutmut_5: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def letter_grade(score):
+-    if score < 0 or score > 100:
++    if score < 0 or score > 101:
+         raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+     if score >= 90:
+         return "A"
+
+$ mutmut show calc.x_letter_grade__mutmut_6
+# calc.x_letter_grade__mutmut_6: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def letter_grade(score):
+     if score < 0 or score > 100:
+-        raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
++        raise ValueError(None)
+     if score >= 90:
+         return "A"
+     if score >= 80:
+
+$ mutmut show calc.x_letter_grade__mutmut_11
+# calc.x_letter_grade__mutmut_11: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+     if score >= 90:
+         return "A"
+-    if score >= 80:
++    if score > 80:
+         return "B"
+     if score >= 70:
+         return "C"
+
+$ mutmut show calc.x_letter_grade__mutmut_12
+# calc.x_letter_grade__mutmut_12: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+     if score >= 90:
+         return "A"
+-    if score >= 80:
++    if score >= 81:
+         return "B"
+     if score >= 70:
+         return "C"
+
+$ mutmut show calc.x_letter_grade__mutmut_19
+# calc.x_letter_grade__mutmut_19: survived
+--- calc.py
++++ calc.py
+@@ -7,6 +7,6 @@
+         return "B"
+     if score >= 70:
+         return "C"
+-    if score >= 60:
++    if score > 60:
+         return "D"
+     return "F"
+
+$ mutmut show calc.x_letter_grade__mutmut_20
+# calc.x_letter_grade__mutmut_20: survived
+--- calc.py
++++ calc.py
+@@ -7,6 +7,6 @@
+         return "B"
+     if score >= 70:
+         return "C"
+-    if score >= 60:
++    if score >= 61:
+         return "D"
+     return "F"
+
+$ mutmut show calc.x_gpa__mutmut_2
+# calc.x_gpa__mutmut_2: survived
+--- calc.py
++++ calc.py
+@@ -1,4 +1,4 @@
+ def gpa(scores):
+     if not scores:
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError(None)
+     return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+
+$ mutmut show calc.x_gpa__mutmut_3
+# calc.x_gpa__mutmut_3: survived
+--- calc.py
++++ calc.py
+@@ -1,4 +1,4 @@
+ def gpa(scores):
+     if not scores:
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError("XXДүнгүй голч бодох боломжгүйXX")
+     return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+
+$ mutmut show calc.x_gpa__mutmut_4
+# calc.x_gpa__mutmut_4: survived
+--- calc.py
++++ calc.py
+@@ -1,4 +1,4 @@
+ def gpa(scores):
+     if not scores:
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError("дүнгүй голч бодох боломжгүй")
+     return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+
+$ mutmut show calc.x_gpa__mutmut_5
+# calc.x_gpa__mutmut_5: survived
+--- calc.py
++++ calc.py
+@@ -1,4 +1,4 @@
+ def gpa(scores):
+     if not scores:
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError("ДҮНГҮЙ ГОЛЧ БОДОХ БОЛОМЖГҮЙ")
+     return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+
+$ mutmut show calc.x_gpa__mutmut_6
+# calc.x_gpa__mutmut_6: survived
+--- calc.py
++++ calc.py
+@@ -1,4 +1,4 @@
+ def gpa(scores):
+     if not scores:
+         raise ValueError("Дүнгүй голч бодох боломжгүй")
+-    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
++    return sum(_POINTS[letter_grade(s)] for s in scores) * len(scores)
+
+$ mutmut show calc.x_scholarship__mutmut_5
+# calc.x_scholarship__mutmut_5: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def scholarship(gpa_val, credits, has_violation):
+-    if gpa_val < 0 or gpa_val > 4 or credits < 0:
++    if gpa_val < 0 or gpa_val >= 4 or credits < 0:
+         raise ValueError("Буруу оролт")
+     if has_violation:
+         return 0
+
+$ mutmut show calc.x_scholarship__mutmut_6
+# calc.x_scholarship__mutmut_6: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def scholarship(gpa_val, credits, has_violation):
+-    if gpa_val < 0 or gpa_val > 4 or credits < 0:
++    if gpa_val < 0 or gpa_val > 5 or credits < 0:
+         raise ValueError("Буруу оролт")
+     if has_violation:
+         return 0
+
+$ mutmut show calc.x_scholarship__mutmut_9
+# calc.x_scholarship__mutmut_9: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def scholarship(gpa_val, credits, has_violation):
+     if gpa_val < 0 or gpa_val > 4 or credits < 0:
+-        raise ValueError("Буруу оролт")
++        raise ValueError(None)
+     if has_violation:
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+
+$ mutmut show calc.x_scholarship__mutmut_10
+# calc.x_scholarship__mutmut_10: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def scholarship(gpa_val, credits, has_violation):
+     if gpa_val < 0 or gpa_val > 4 or credits < 0:
+-        raise ValueError("Буруу оролт")
++        raise ValueError("XXБуруу оролтXX")
+     if has_violation:
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+
+$ mutmut show calc.x_scholarship__mutmut_11
+# calc.x_scholarship__mutmut_11: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def scholarship(gpa_val, credits, has_violation):
+     if gpa_val < 0 or gpa_val > 4 or credits < 0:
+-        raise ValueError("Буруу оролт")
++        raise ValueError("буруу оролт")
+     if has_violation:
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+
+$ mutmut show calc.x_scholarship__mutmut_12
+# calc.x_scholarship__mutmut_12: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def scholarship(gpa_val, credits, has_violation):
+     if gpa_val < 0 or gpa_val > 4 or credits < 0:
+-        raise ValueError("Буруу оролт")
++        raise ValueError("БУРУУ ОРОЛТ")
+     if has_violation:
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+
+$ mutmut show calc.x_scholarship__mutmut_15
+# calc.x_scholarship__mutmut_15: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Буруу оролт")
+     if has_violation:
+         return 0
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val > 3.8 and credits >= 15:
+         return 100
+     if gpa_val >= 3.4 and credits >= 12:
+         return 70
+
+$ mutmut show calc.x_scholarship__mutmut_16
+# calc.x_scholarship__mutmut_16: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Буруу оролт")
+     if has_violation:
+         return 0
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 4.8 and credits >= 15:
+         return 100
+     if gpa_val >= 3.4 and credits >= 12:
+         return 70
+
+$ mutmut show calc.x_scholarship__mutmut_17
+# calc.x_scholarship__mutmut_17: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Буруу оролт")
+     if has_violation:
+         return 0
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 and credits > 15:
+         return 100
+     if gpa_val >= 3.4 and credits >= 12:
+         return 70
+
+$ mutmut show calc.x_scholarship__mutmut_18
+# calc.x_scholarship__mutmut_18: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Буруу оролт")
+     if has_violation:
+         return 0
+-    if gpa_val >= 3.8 and credits >= 15:
++    if gpa_val >= 3.8 and credits >= 16:
+         return 100
+     if gpa_val >= 3.4 and credits >= 12:
+         return 70
+
+$ mutmut show calc.x_scholarship__mutmut_19
+# calc.x_scholarship__mutmut_19: survived
+--- calc.py
++++ calc.py
+@@ -4,7 +4,7 @@
+     if has_violation:
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+-        return 100
++        return 101
+     if gpa_val >= 3.4 and credits >= 12:
+         return 70
+     if gpa_val >= 3.0:
+
+$ mutmut show calc.x_scholarship__mutmut_21
+# calc.x_scholarship__mutmut_21: survived
+--- calc.py
++++ calc.py
+@@ -5,7 +5,7 @@
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+         return 100
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val > 3.4 and credits >= 12:
+         return 70
+     if gpa_val >= 3.0:
+         return 50
+
+$ mutmut show calc.x_scholarship__mutmut_22
+# calc.x_scholarship__mutmut_22: survived
+--- calc.py
++++ calc.py
+@@ -5,7 +5,7 @@
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+         return 100
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 4.4 and credits >= 12:
+         return 70
+     if gpa_val >= 3.0:
+         return 50
+
+$ mutmut show calc.x_scholarship__mutmut_23
+# calc.x_scholarship__mutmut_23: survived
+--- calc.py
++++ calc.py
+@@ -5,7 +5,7 @@
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+         return 100
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 and credits > 12:
+         return 70
+     if gpa_val >= 3.0:
+         return 50
+
+$ mutmut show calc.x_scholarship__mutmut_24
+# calc.x_scholarship__mutmut_24: survived
+--- calc.py
++++ calc.py
+@@ -5,7 +5,7 @@
+         return 0
+     if gpa_val >= 3.8 and credits >= 15:
+         return 100
+-    if gpa_val >= 3.4 and credits >= 12:
++    if gpa_val >= 3.4 and credits >= 13:
+         return 70
+     if gpa_val >= 3.0:
+         return 50
+
+$ mutmut show calc.x_scholarship__mutmut_25
+# calc.x_scholarship__mutmut_25: survived
+--- calc.py
++++ calc.py
+@@ -6,7 +6,7 @@
+     if gpa_val >= 3.8 and credits >= 15:
+         return 100
+     if gpa_val >= 3.4 and credits >= 12:
+-        return 70
++        return 71
+     if gpa_val >= 3.0:
+         return 50
+     return 0
+
+$ mutmut show calc.x_scholarship__mutmut_26
+# calc.x_scholarship__mutmut_26: survived
+--- calc.py
++++ calc.py
+@@ -7,6 +7,6 @@
+         return 100
+     if gpa_val >= 3.4 and credits >= 12:
+         return 70
+-    if gpa_val >= 3.0:
++    if gpa_val > 3.0:
+         return 50
+     return 0
+
+$ mutmut show calc.x_total_score__mutmut_4
+# calc.x_total_score__mutmut_4: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+-    if att < 0 or att > 10:
++    if att < 0 or att >= 10:
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_5
+# calc.x_total_score__mutmut_5: survived
+--- calc.py
++++ calc.py
+@@ -1,5 +1,5 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+-    if att < 0 or att > 10:
++    if att < 0 or att > 11:
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_6
+# calc.x_total_score__mutmut_6: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+     if att < 0 or att > 10:
+-        raise ValueError("Ирц 0-10 хооронд")
++        raise ValueError(None)
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+
+$ mutmut show calc.x_total_score__mutmut_7
+# calc.x_total_score__mutmut_7: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+     if att < 0 or att > 10:
+-        raise ValueError("Ирц 0-10 хооронд")
++        raise ValueError("XXИрц 0-10 хоорондXX")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+
+$ mutmut show calc.x_total_score__mutmut_8
+# calc.x_total_score__mutmut_8: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+     if att < 0 or att > 10:
+-        raise ValueError("Ирц 0-10 хооронд")
++        raise ValueError("ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+
+$ mutmut show calc.x_total_score__mutmut_9
+# calc.x_total_score__mutmut_9: survived
+--- calc.py
++++ calc.py
+@@ -1,6 +1,6 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+     if att < 0 or att > 10:
+-        raise ValueError("Ирц 0-10 хооронд")
++        raise ValueError("ИРЦ 0-10 ХООРОНД")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+
+$ mutmut show calc.x_total_score__mutmut_13
+# calc.x_total_score__mutmut_13: survived
+--- calc.py
++++ calc.py
+@@ -1,7 +1,7 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+     if att < 0 or att > 10:
+         raise ValueError("Ирц 0-10 хооронд")
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab >= 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_14
+# calc.x_total_score__mutmut_14: survived
+--- calc.py
++++ calc.py
+@@ -1,7 +1,7 @@
+ def total_score(att, lab, quiz1, quiz2, exam):
+     if att < 0 or att > 10:
+         raise ValueError("Ирц 0-10 хооронд")
+-    if lab < 0 or lab > 50:
++    if lab < 0 or lab > 51:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_15
+# calc.x_total_score__mutmut_15: survived
+--- calc.py
++++ calc.py
+@@ -2,7 +2,7 @@
+     if att < 0 or att > 10:
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+-        raise ValueError("Лаб 0-40 хооронд")
++        raise ValueError(None)
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+
+$ mutmut show calc.x_total_score__mutmut_16
+# calc.x_total_score__mutmut_16: survived
+--- calc.py
++++ calc.py
+@@ -2,7 +2,7 @@
+     if att < 0 or att > 10:
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+-        raise ValueError("Лаб 0-40 хооронд")
++        raise ValueError("XXЛаб 0-40 хоорондXX")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+
+$ mutmut show calc.x_total_score__mutmut_17
+# calc.x_total_score__mutmut_17: survived
+--- calc.py
++++ calc.py
+@@ -2,7 +2,7 @@
+     if att < 0 or att > 10:
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+-        raise ValueError("Лаб 0-40 хооронд")
++        raise ValueError("лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+
+$ mutmut show calc.x_total_score__mutmut_18
+# calc.x_total_score__mutmut_18: survived
+--- calc.py
++++ calc.py
+@@ -2,7 +2,7 @@
+     if att < 0 or att > 10:
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+-        raise ValueError("Лаб 0-40 хооронд")
++        raise ValueError("ЛАБ 0-40 ХООРОНД")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+
+$ mutmut show calc.x_total_score__mutmut_24
+# calc.x_total_score__mutmut_24: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 >= 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_25
+# calc.x_total_score__mutmut_25: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 11 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_28
+# calc.x_total_score__mutmut_28: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 >= 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_29
+# calc.x_total_score__mutmut_29: survived
+--- calc.py
++++ calc.py
+@@ -3,7 +3,7 @@
+         raise ValueError("Ирц 0-10 хооронд")
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+-    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
++    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 11:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+
+$ mutmut show calc.x_total_score__mutmut_30
+# calc.x_total_score__mutmut_30: survived
+--- calc.py
++++ calc.py
+@@ -4,7 +4,7 @@
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+-        raise ValueError("Сорил 0-10 хооронд")
++        raise ValueError(None)
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_31
+# calc.x_total_score__mutmut_31: survived
+--- calc.py
++++ calc.py
+@@ -4,7 +4,7 @@
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+-        raise ValueError("Сорил 0-10 хооронд")
++        raise ValueError("XXСорил 0-10 хоорондXX")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_32
+# calc.x_total_score__mutmut_32: survived
+--- calc.py
++++ calc.py
+@@ -4,7 +4,7 @@
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+-        raise ValueError("Сорил 0-10 хооронд")
++        raise ValueError("сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_33
+# calc.x_total_score__mutmut_33: survived
+--- calc.py
++++ calc.py
+@@ -4,7 +4,7 @@
+     if lab < 0 or lab > 50:
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+-        raise ValueError("Сорил 0-10 хооронд")
++        raise ValueError("СОРИЛ 0-10 ХООРОНД")
+     if exam < 0 or exam > 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_37
+# calc.x_total_score__mutmut_37: survived
+--- calc.py
++++ calc.py
+@@ -5,6 +5,6 @@
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+-    if exam < 0 or exam > 30:
++    if exam < 0 or exam >= 30:
+         raise ValueError("Шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_38
+# calc.x_total_score__mutmut_38: survived
+--- calc.py
++++ calc.py
+@@ -5,6 +5,6 @@
+         raise ValueError("Лаб 0-40 хооронд")
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+-    if exam < 0 or exam > 30:
++    if exam < 0 or exam > 31:
+         raise ValueError("Шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_39
+# calc.x_total_score__mutmut_39: survived
+--- calc.py
++++ calc.py
+@@ -6,5 +6,5 @@
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+-        raise ValueError("Шалгалт 0-30 хооронд")
++        raise ValueError(None)
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_40
+# calc.x_total_score__mutmut_40: survived
+--- calc.py
++++ calc.py
+@@ -6,5 +6,5 @@
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+-        raise ValueError("Шалгалт 0-30 хооронд")
++        raise ValueError("XXШалгалт 0-30 хоорондXX")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_41
+# calc.x_total_score__mutmut_41: survived
+--- calc.py
++++ calc.py
+@@ -6,5 +6,5 @@
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+-        raise ValueError("Шалгалт 0-30 хооронд")
++        raise ValueError("шалгалт 0-30 хооронд")
+     return att + lab + quiz1 + quiz2 + exam
+
+$ mutmut show calc.x_total_score__mutmut_42
+# calc.x_total_score__mutmut_42: survived
+--- calc.py
++++ calc.py
+@@ -6,5 +6,5 @@
+     if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:
+         raise ValueError("Сорил 0-10 хооронд")
+     if exam < 0 or exam > 30:
+-        raise ValueError("Шалгалт 0-30 хооронд")
++        raise ValueError("ШАЛГАЛТ 0-30 ХООРОНД")
+     return att + lab + quiz1 + quiz2 + exam
+== results/mutmut-pynguin.txt  killed 50 / 107
