@@ -1,0 +1,445 @@
+$ pytest tests_blackbox -q   # spec-only (black-box) хариунууд, засваргүй
+........................................................................ [ 32%]
+..................FF.............................................FFFFFFF [ 65%]
+FF..................................F................................... [ 98%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_total_score_component_out_of_range_raises[args4] _____________
+
+args = (0, 40.01, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 0, 0, 0, 0), (10.01, 0, 0, 0, 0), (11, 0, 0, 0, 0),
+            (0, -1, 0, 0, 0), (0, 40.01, 0, 0, 0), (0, 41, 0, 0, 0),
+            (0, 0, -1, 0, 0), (0, 0, 10.01, 0, 0), (0, 0, 11, 0, 0),
+            (0, 0, 0, -1, 0), (0, 0, 0, 10.01, 0), (0, 0, 0, 11, 0),
+            (0, 0, 0, 0, -1), (0, 0, 0, 0, 30.01), (0, 0, 0, 0, 31),
+        ],
+    )
+    def test_total_score_component_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_blackbox/test_ai1_blackbox.py:170: Failed
+____________ test_total_score_component_out_of_range_raises[args5] _____________
+
+args = (0, 41, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 0, 0, 0, 0), (10.01, 0, 0, 0, 0), (11, 0, 0, 0, 0),
+            (0, -1, 0, 0, 0), (0, 40.01, 0, 0, 0), (0, 41, 0, 0, 0),
+            (0, 0, -1, 0, 0), (0, 0, 10.01, 0, 0), (0, 0, 11, 0, 0),
+            (0, 0, 0, -1, 0), (0, 0, 0, 10.01, 0), (0, 0, 0, 11, 0),
+            (0, 0, 0, 0, -1), (0, 0, 0, 0, 30.01), (0, 0, 0, 0, 31),
+        ],
+    )
+    def test_total_score_component_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_blackbox/test_ai1_blackbox.py:170: Failed
+________________________ test_gpa_average[grades0-4.0] _________________________
+
+grades = ['A'], expected = 4.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades1-3.0] _________________________
+
+grades = ['B'], expected = 3.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'B'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades2-2.0] _________________________
+
+grades = ['C'], expected = 2.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'C'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades3-1.0] _________________________
+
+grades = ['D'], expected = 1.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'D'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades4-0.0] _________________________
+
+grades = ['F'], expected = 0.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'F'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades5-2.0] _________________________
+
+grades = ['A', 'F'], expected = 2.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades6-2.0] _________________________
+
+grades = ['A', 'B', 'C', 'D', 'F'], expected = 2.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_____________________ test_gpa_average[grades7-expected7] ______________________
+
+grades = ['A', 'B', 'B'], expected = 3.3333333333333335 ± 3.3e-06
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+________________________ test_gpa_average[grades8-4.0] _________________________
+
+grades = ['A', 'A', 'A', 'A'], expected = 4.0
+
+    @pytest.mark.parametrize(
+        "grades, expected",
+        [
+            (["A"], 4.0),
+            (["B"], 3.0),
+            (["C"], 2.0),
+            (["D"], 1.0),
+            (["F"], 0.0),
+            (["A", "F"], 2.0),
+            (["A", "B", "C", "D", "F"], 2.0),
+            (["A", "B", "B"], pytest.approx(10 / 3)),
+            (["A", "A", "A", "A"], 4.0),
+        ],
+    )
+    def test_gpa_average(grades, expected):
+>       assert calc.gpa(grades) == expected
+               ^^^^^^^^^^^^^^^^
+
+tests_blackbox/test_ai2_blackbox.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'A'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+_________________ test_total_score_out_of_range_raises[args3] __________________
+
+args = (0, 41, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 0, 0, 0, 0),
+            (11, 0, 0, 0, 0),
+            (0, -1, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 0, -1, 0, 0),
+            (0, 0, 11, 0, 0),
+            (0, 0, 0, -1, 0),
+            (0, 0, 0, 11, 0),
+            (0, 0, 0, 0, -1),
+            (0, 0, 0, 0, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_blackbox/test_ai2_blackbox.py:167: Failed
+=========================== short test summary info ============================
+FAILED tests_blackbox/test_ai1_blackbox.py::test_total_score_component_out_of_range_raises[args4]
+FAILED tests_blackbox/test_ai1_blackbox.py::test_total_score_component_out_of_range_raises[args5]
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades0-4.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades1-3.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades2-2.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades3-1.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades4-0.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades5-2.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades6-2.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades7-expected7]
+FAILED tests_blackbox/test_ai2_blackbox.py::test_gpa_average[grades8-4.0] - T...
+FAILED tests_blackbox/test_ai2_blackbox.py::test_total_score_out_of_range_raises[args3]
+12 failed, 207 passed in 0.53s
